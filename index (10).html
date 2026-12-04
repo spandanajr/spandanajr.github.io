@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Spandana J R — Computer Science and Engineering student at REVA University, learning C, Java, web development and cloud computing.">
+  <title>Spandana J R | Student Developer Portfolio</title>
+  <style>
+    :root {
+      --navy: #071426;
+      --navy-light: #10233d;
+      --gold: #d8b45a;
+      --gold-light: #f0d58b;
+      --white: #f7f8fb;
+      --muted: #b8c2d1;
+      --line: rgba(216,180,90,.24);
+      --card: rgba(255,255,255,.045);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; border-radius: 4px; }
+    .container { width: min(1100px, 90%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(7,20,38,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .5px; color: var(--gold-light); font-size: 1.15rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 22px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .hero { min-height: 78vh; display: grid; align-items: center; padding: 90px 0 80px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.2rem); line-height: 1.08; margin: 18px 0; letter-spacing: -2px; }
+    h1 span { color: var(--gold-light); }
+    .hero p { max-width: 680px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .button { display: inline-block; padding: 12px 21px; border-radius: 6px; font-weight: 700; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-3px); }
+    .primary { background: var(--gold); color: #101a28; }
+    .secondary { border: 1px solid var(--gold); color: var(--gold-light); }
+    section { padding: 82px 0; border-top: 1px solid rgba(255,255,255,.06); }
+    .section-kicker { color: var(--gold); font-size: .78rem; text-transform: uppercase; letter-spacing: 2.5px; font-weight: 700; }
+    h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 8px 0 28px; }
+    .about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 34px; align-items: start; }
+    .about-copy { color: var(--muted); }
+    .info-card, .project-card, .skill-card, .contact-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px;
+    }
+    .info-card p { color: var(--muted); margin: 8px 0; }
+    .info-card strong { color: var(--white); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .project-card { display: flex; flex-direction: column; min-height: 225px; transition: transform .2s, border-color .2s; }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .project-card h3 { color: var(--gold-light); margin-bottom: 10px; font-size: 1.18rem; }
+    .project-card p { color: var(--muted); flex: 1; }
+    .project-link { color: var(--gold); font-weight: 700; display: inline-block; margin-top: 18px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill-card { text-align: center; color: var(--white); font-weight: 600; padding: 18px 12px; }
+    .skill-card small { display: block; color: var(--muted); font-weight: 400; margin-top: 4px; }
+    .contact-card { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    .contact-card p { color: var(--muted); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    footer { padding: 26px 0; text-align: center; color: var(--muted); border-top: 1px solid var(--line); font-size: .9rem; }
+    footer span { color: var(--gold-light); }
+    @media (max-width: 760px) {
+      nav { align-items: flex-start; flex-direction: column; padding: 16px 0; }
+      .nav-links { gap: 12px 18px; }
+      .hero { min-height: auto; padding: 90px 0; }
+      .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 65px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">SPANDANA J R</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">Computer Science &amp; Engineering Student</p>
+        <h1>Hello, I'm<br><span>Spandana J R.</span></h1>
+        <p>
+          A third-semester B.Tech student at REVA University, learning C and Java
+          while exploring web development, cloud computing, and software development.
+          Welcome to my learning and project portfolio.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my projects</a>
+          <a class="button secondary" href="https://github.com/spandanajr" target="_blank" rel="noopener noreferrer">Visit GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <p class="section-kicker">A little introduction</p>
+        <h2>About Me</h2>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I'm Spandana J R, a Computer Science and Engineering student at
+              REVA University. I enjoy learning new technical concepts and applying
+              them through practical projects and programming challenges.
+            </p>
+            <p style="margin-top:16px">
+              My learning journey includes setting up a C development environment,
+              using Git and GitHub to manage projects, exploring GitLens and Live Share
+              individually, and practising problem solving through HackerRank and LeetCode.
+            </p>
+            <p style="margin-top:16px">
+              I am interested in web development and cloud computing, and I aim to
+              strengthen my skills while contributing to open-source communities.
+            </p>
+          </div>
+          <aside class="info-card">
+            <p><strong>Education</strong></p>
+            <p>B.Tech – Computer Science and Engineering</p>
+            <p>REVA University</p>
+            <p>3rd Semester</p>
+            <p style="margin-top:16px"><strong>Current focus</strong></p>
+            <p>Programming fundamentals, problem solving, and exploring web technologies.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <p class="section-kicker">Learning through practice</p>
+        <h2>Projects &amp; Practice</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3>Engineering Portfolio</h3>
+            <p><strong>What I completed:</strong> Set up my development environment, practised Git and GitHub, and documented my engineering learning activities.</p>
+            <p><strong>Tools:</strong> Visual Studio Code, Git and GitHub.</p>
+            <p><strong>What I learned:</strong> Organising project files, tracking changes, committing work and sharing repositories.</p>
+            <a class="project-link" href="https://github.com/spandanajr/Engineering-Portfolio" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <h3>HackerRank Solutions</h3>
+            <p><strong>What I completed:</strong> Practised Java by solving programming challenges and organising solutions in separate problem folders.</p>
+            <p><strong>Tools:</strong> Java, Visual Studio Code and GitHub.</p>
+            <p><strong>What I learned:</strong> Applying programming logic, structuring solutions and documenting coding practice.</p>
+            <a class="project-link" href="https://github.com/spandanajr/HackerRank-3rdSem-Portfolio" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <h3>LeetCode Solutions</h3>
+            <p><strong>What I completed:</strong> Created a repository to organise programming solutions into topic-based folders with supporting documentation.</p>
+            <p><strong>Tools:</strong> Programming practice, Git and GitHub.</p>
+            <p><strong>What I learned:</strong> Breaking problems into steps, maintaining organised solutions and tracking progress.</p>
+            <a class="project-link" href="https://github.com/spandanajr/leetcode-solutions" target="_blank" rel="noopener noreferrer">View repository ↗</a>
+          </article>
+          <article class="project-card">
+            <h3>Hello World – C</h3>
+            <p><strong>What I completed:</strong> Wrote, compiled and ran a C program that prints “Hello, World!”.</p>
+            <p><strong>Tools:</strong> Visual Studio Code and the MSYS2 MinGW-w64 GCC compiler.</p>
+            <p><strong>What I learned:</strong> Configuring a C development environment and compiling and executing a simple program.</p>
+            <a class="project-link" href="https://github.com/spandanajr/Engineering-Portfolio/tree/main/Activity-1-Dev-Environment-Setup" target="_blank" rel="noopener noreferrer">View project folder ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <p class="section-kicker">Tools &amp; technologies</p>
+        <h2>Skills &amp; Interests</h2>
+        <div class="skills-grid">
+          <div class="skill-card">C Programming<small>Learning</small></div>
+          <div class="skill-card">Java<small>Learning</small></div>
+          <div class="skill-card">Git<small>Version control</small></div>
+          <div class="skill-card">GitHub<small>Repositories</small></div>
+          <div class="skill-card">Visual Studio Code<small>Development tool</small></div>
+          <div class="skill-card">HTML &amp; CSS<small>Learning</small></div>
+          <div class="skill-card">JavaScript<small>Learning</small></div>
+          <div class="skill-card">Cloud Computing<small>Interest</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <p class="section-kicker">Let's connect</p>
+        <h2>Contact</h2>
+        <div class="contact-card">
+          <div>
+            <h3>Connect with me</h3>
+            <p>Follow my programming practice, explore my repositories, and connect with me professionally.</p>
+            <p style="margin-top:12px"><strong>GitHub:</strong> github.com/spandanajr</p>
+            <p><strong>LinkedIn:</strong> linkedin.com/in/spandana-jr-15676a38a</p>
+          </div>
+          <div class="contact-links">
+            <a class="button primary" href="https://github.com/spandanajr" target="_blank" rel="noopener noreferrer" aria-label="Visit Spandana's GitHub profile">Visit GitHub ↗</a>
+            <a class="button secondary" href="https://linkedin.com/in/spandana-jr-15676a38a" target="_blank" rel="noopener noreferrer" aria-label="Visit Spandana's LinkedIn profile">Visit LinkedIn ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 <span>Spandana J R</span> · Built as part of my learning journey.</div>
+  </footer>
+</body>
+</html>
